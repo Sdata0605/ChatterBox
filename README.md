@@ -1,87 +1,68 @@
 # Chatterbox TTS
 
-A simple, minimal guide explaining only what you need to install and use the tool.
+This guide provides simple instructions to set up and run Chatterbox TTS.
 
----
-
-# Installation
-
-### **Install via pip (recommended)**
-
-```bash
+## Installation
+Install the package using pip:
+```shell
 pip install chatterbox-tts
 ```
 
-### **Install from source**
+Alternatively, install from source:
+```shell
+# Create a new conda environment with Python 3.11
+conda create -yn chatterbox python=3.11
+conda activate chatterbox
 
-```bash
+# Clone the repository
 git clone https://github.com/resemble-ai/chatterbox.git
 cd chatterbox
+
+# Install in editable mode
 pip install -e .
 ```
 
-Python **3.11** works best.
-
----
-
-# Usage
-
-### **English TTS Example**
-
+## Usage
+Here's a basic example to generate speech from text:
 ```python
 import torchaudio as ta
 from chatterbox.tts import ChatterboxTTS
 
+# Load the model
 model = ChatterboxTTS.from_pretrained(device="cuda")
 
-text = "Hello! This is a test."
+# Text to synthesize
+text = "Hello, this is a test of Chatterbox TTS."
+
+# Generate speech
 wav = model.generate(text)
 
+# Save the output
 ta.save("output.wav", wav, model.sr)
 ```
 
-### **Multilingual Example**
-
+You can also use the multilingual model:
 ```python
-import torchaudio as ta
 from chatterbox.mtl_tts import ChatterboxMultilingualTTS
 
-model = ChatterboxMultilingualTTS.from_pretrained(device="cuda")
+multilingual_model = ChatterboxMultilingualTTS.from_pretrained(device="cuda")
 
-text = "Bonjour, comment ça va?"
-wav = model.generate(text, language_id="fr")
+# Generate speech in a specific language
+wav = multilingual_model.generate("Bonjour, comment Ã§a va?", language_id="fr")
 
-ta.save("output-fr.wav", wav, model.sr)
+# Save the output
+ta.save("french_output.wav", wav, multilingual_model.sr)
 ```
 
----
+## Notes
+- Ensure you have a compatible GPU for faster synthesis.
+- For detailed examples, refer to the `example_tts.py` and `example_vc.py` files in the repository.
 
-# Optional: Custom Voice
+## Support
+For questions and support, join our Discord:
+[Join Discord](https://discord.gg/rJq9cRJBJ6)
 
-```python
-wav = model.generate(
-    "Your text here.",
-    audio_prompt_path="your_voice.wav"
-)
-```
+## License
+This project is licensed under the MIT License.
 
----
-
-# Examples
-
-Check:
-
-* `example_tts.py`
-* `example_vc.py`
-
----
-
-# Citation
-
-```
-@misc{chatterboxtts2025,
-  title        = {Chatterbox-TTS},
-  year         = {2025},
-  howpublished = {GitHub repository}
-}
-```
+Enjoy using Chatterbox TTS!
