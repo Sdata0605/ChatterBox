@@ -58,11 +58,4 @@ ta.save("french_output.wav", wav, multilingual_model.sr)
 - Ensure you have a compatible GPU for faster synthesis.
 - For detailed examples, refer to the `example_tts.py` and `example_vc.py` files in the repository.
 
-## Support
-For questions and support, join our Discord:
-[Join Discord](https://discord.gg/rJq9cRJBJ6)
 
-## License
-This project is licensed under the MIT License.
-
-Enjoy using Chatterbox TTS!
